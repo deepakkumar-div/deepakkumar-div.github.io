@@ -10,89 +10,102 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0c14;--ink:#eef0f6;--mute:#9aa1b5;--card:#12152299;--line:#ffffff1f;--main:#5ee0c0;--acc:#ffb347}
+/* =====================================================
+   FLUID RESPONSIVE DESIGN
+   Everything (text, photo, spacing) scales smoothly with
+   the screen using clamp(), so ONE layout fits every
+   device: small phone, big phone, tablet, laptop, TV.
+   ===================================================== */
+:root{
+  --bg:#0a0c14;--ink:#eef0f6;--mute:#9aa1b5;--card:#12152299;--line:#ffffff1f;--main:#5ee0c0;--acc:#ffb347;
+  --pad:clamp(16px,4vw,32px);            /* side padding */
+  --sec:clamp(48px,9vw,96px);            /* space between sections */
+  --head:clamp(56px,9vw,68px);           /* header height */
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;background-image:radial-gradient(ellipse 60% 40% at 15% 0,#1f7a6844,transparent),radial-gradient(ellipse 50% 40% at 90% 40%,#ffb34720,transparent),radial-gradient(ellipse 60% 40% at 10% 90%,#5ee0c01c,transparent);background-attachment:fixed;overflow-x:hidden}
-img{max-width:100%;height:auto}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--head)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:clamp(15px,1.1vw + 11px,18px);line-height:1.65;background-image:radial-gradient(ellipse 60% 40% at 15% 0,#1f7a6844,transparent),radial-gradient(ellipse 50% 40% at 90% 40%,#ffb34720,transparent),radial-gradient(ellipse 60% 40% at 10% 90%,#5ee0c01c,transparent);background-attachment:fixed;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:Syne,sans-serif;line-height:1.1;margin:0}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-section{padding:88px 0}
-h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
-.lead{color:var(--mute);max-width:58ch;margin:0 0 36px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--pad)}
+section{padding:var(--sec) 0}
+h2{font-size:clamp(28px,5vw,48px);margin-bottom:12px}
+.lead{color:var(--mute);max-width:58ch;margin:0 0 clamp(24px,4vw,36px)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#111;padding:8px 14px;border-radius:6px;z-index:100}
 .skip:focus{left:8px}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--main),var(--acc));z-index:90}
 
 /* ---------- header ---------- */
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:#0a0c14b3;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-family:Syne;font-weight:800;font-size:21px;text-decoration:none}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:#0a0c14b3;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:var(--head)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Syne;font-weight:800;font-size:clamp(18px,2.4vw,22px);text-decoration:none}
 .brand span{color:var(--acc)}
-.logo{height:44px;width:auto;object-fit:contain;flex-shrink:0}
-nav{display:flex;align-items:center}
-nav a{margin-left:20px;text-decoration:none;color:var(--mute);font-size:15px}
+.logo{height:clamp(32px,5vw,44px);width:auto;object-fit:contain;flex-shrink:0}
+nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav a{margin-left:clamp(10px,2vw,20px);text-decoration:none;color:var(--mute);font-size:clamp(13px,1.6vw,15px);padding:6px 0}
 nav a:hover{color:var(--ink)}
 
 /* ---------- buttons ---------- */
-.btn{display:inline-block;padding:12px 24px;border-radius:999px;font:600 16px Inter;text-decoration:none;border:2px solid var(--main);background:var(--main);color:#0a0c14;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn{display:inline-block;padding:clamp(10px,1.6vw,12px) clamp(18px,3vw,24px);border-radius:999px;font:600 clamp(14px,1.8vw,16px) Inter,sans-serif;text-decoration:none;border:2px solid var(--main);background:var(--main);color:#0a0c14;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #5ee0c044}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--acc);box-shadow:none}
 
-/* ---------- hero (text | photo on desktop, stacked on mobile) ---------- */
-.hero{min-height:calc(100vh - 62px);display:flex;align-items:center;padding:56px 0}
+/* ---------- hero ----------
+   Text on the left, photo on the right ON EVERY SCREEN.
+   The photo is sized in vw, so it shrinks and grows with
+   the screen. Height is never forced (no 100vh), so there
+   is no big empty gap on any device. */
+.hero{padding:clamp(32px,7vw,72px) 0 var(--sec)}
 .hero .wrap{
-  width:100%;
   display:grid;
-  grid-template-columns:minmax(0,1fr) auto;   /* text takes the free space, photo keeps its size */
+  grid-template-columns:minmax(0,1fr) clamp(96px,26vw,280px);
   align-items:center;
-  gap:clamp(24px,5vw,56px);
+  gap:clamp(14px,4vw,56px);
 }
-.hero-content{min-width:0}                    /* lets long text shrink instead of overflowing */
+.hero-content{min-width:0}
 .hero-photo{
-  width:clamp(200px,18vw,270px);
-  align-self:start;                            /* photo top lines up with the first text line */
-  margin-right:calc(-1 * min(70px, max(0px, (100vw - 1040px) / 2)));   /* photo sits slightly outside the text width on big screens, never off-screen */
+  width:100%;
   aspect-ratio:1/1;
   border-radius:50%;
   overflow:hidden;
-  background:#121522;                          /* dark fill if the image is slow or missing */
-  box-shadow:0 0 35px rgba(53,224,181,.35);    /* original soft glow, no border */
+  background:#121522;
+  box-shadow:0 0 clamp(16px,3vw,35px) rgba(94,224,192,.35);
 }
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;border:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 
-.kicker{color:var(--acc);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
-.name{font-family:Syne;font-weight:800;font-size:clamp(40px,7vw,100px);line-height:1;margin:10px 0 18px;display:flex;flex-wrap:wrap;column-gap:.3em}
-.name .word{display:inline-flex;white-space:nowrap}     /* a word stays together; the line breaks only between words */
+.kicker{color:var(--acc);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(10px,1.7vw,14px)}
+.name{font-family:Syne;font-weight:800;font-size:clamp(30px,8.2vw,100px);line-height:1;margin:clamp(6px,1.2vw,10px) 0 clamp(10px,2vw,18px);display:flex;flex-wrap:wrap;column-gap:.3em}
+.name .word{display:inline-flex;white-space:nowrap}
 .name .l{display:inline-block;transition:transform .25s ease-out,color .25s,text-shadow .25s}
-.hero h1{font-size:clamp(22px,3.4vw,34px);max-width:26ch;font-weight:700}
-.hero p{color:var(--mute);max-width:54ch;margin:16px 0 28px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero h1{font-size:clamp(16px,3.4vw,34px);max-width:26ch;font-weight:700}
+.hero p{color:var(--mute);max-width:54ch;margin:clamp(10px,1.8vw,16px) 0 clamp(16px,3vw,28px);font-size:clamp(13px,1.9vw,17px)}
+.btns{display:flex;gap:clamp(8px,1.6vw,12px);flex-wrap:wrap}
 
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+/* ---------- sections ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin-top:22px}
 .fact{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
-.fact b{display:block;font:700 20px Syne;color:var(--acc)}
-.fact span{color:var(--mute);font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:12px}
-.chip{padding:10px 22px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:500;transition:transform .2s,border-color .2s,color .2s}
+.fact b{display:block;font:700 clamp(17px,2.4vw,20px) Syne,sans-serif;color:var(--acc)}
+.fact span{color:var(--mute);font-size:clamp(13px,1.8vw,14px)}
+.chips{display:flex;flex-wrap:wrap;gap:clamp(8px,1.6vw,12px)}
+.chip{padding:clamp(8px,1.4vw,10px) clamp(14px,2.4vw,22px);border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:500;font-size:clamp(14px,1.9vw,16px);transition:transform .2s,border-color .2s,color .2s}
 .chip:hover{transform:translateY(-4px) scale(1.04);border-color:var(--acc);color:var(--acc)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:24px;perspective:1000px}
-.card{border:1px solid var(--line);border-radius:18px;background:#121522;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .15s ease-out,border-color .3s;transform-style:preserve-3d}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(14px,2.6vw,24px);perspective:1000px}
+.card{border:1px solid var(--line);border-radius:18px;background:#121522;padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:10px;transition:transform .15s ease-out,border-color .3s;transform-style:preserve-3d;min-width:0}
 .card:hover{border-color:var(--main)}
-.card h3{font-size:24px}
-.card p{margin:0;font-size:15px;color:#c9cde0}
-.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.card h3{font-size:clamp(19px,2.8vw,24px)}
+.card p{margin:0;font-size:clamp(14px,1.8vw,15px);color:#c9cde0}
+.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:clamp(14px,1.8vw,15px)}
 .badge{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
 .badge.now{background:var(--main);color:#0a0c14}
 .badge.plan{border:1px dashed var(--acc);color:var(--acc)}
 .card.plan{border-style:dashed}
-.sub{font:700 22px Syne;margin:48px 0 18px;color:var(--mute)}
-.contact{display:flex;flex-wrap:wrap;gap:14px}
-.contact .btn{max-width:100%;overflow-wrap:anywhere}   /* long e-mail address never overflows */
-footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--mute);font-size:14px}
+.sub{font:700 clamp(18px,2.6vw,22px) Syne,sans-serif;margin:clamp(32px,5vw,48px) 0 18px;color:var(--mute)}
+.contact{display:flex;flex-wrap:wrap;gap:clamp(8px,1.8vw,14px)}
+.contact .btn{max-width:100%;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:26px var(--pad);text-align:center;color:var(--mute);font-size:clamp(12px,1.6vw,14px)}
 .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
 #dot,#ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;border-radius:50%;display:none}
@@ -102,19 +115,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
 body.cur,body.cur a,body.cur button{cursor:none}
 body.cur #dot,body.cur #ring{display:block}
 
-/* ---------- tablet & phone ---------- */
-@media(max-width:860px){
-  .hero{padding:40px 0}
-  .hero .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
-  .hero-photo{order:-1;width:min(65vw,260px);margin-right:0}      /* photo on top */
-  .hero-content{width:100%}
-  .name,.btns{justify-content:center}
-  .hero h1,.hero p{margin-left:auto;margin-right:auto}
-}
-@media(max-width:760px){
-  nav a:not(.keep){display:none}
-  section{padding:80px 0}
-  .facts{grid-template-columns:1fr}
+/* ---------- only tiny layout switches (everything else is fluid) ---------- */
+@media(max-width:560px){
+  nav a:not(.keep){display:none}      /* small phones: keep only the Contact link */
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
@@ -123,16 +126,14 @@ body.cur #dot,body.cur #ring{display:block}
 <a class="skip" href="#projects">Skip to projects</a>
 <div id="bar" aria-hidden="true"></div><div id="dot"></div><div id="ring"></div>
 <header><div class="wrap">
-
  <a class="brand" href="#top">
-    <img src="image/logo1.png" class="logo" alt="logo">Deepak<span>.</span></a>
+  <img src="image/logo1.png" class="logo" alt="logo">Deepak<span>.</span></a>
  <nav aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#services">Services</a><a class="keep" href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
- <!-- hero: text + photo -->
+ <!-- hero: text on the left, photo on the right (all screens) -->
  <div class="hero" id="hero"><div class="wrap">
-
   <div class="hero-content">
    <div class="kicker">BCA Student · Ludhiana, Punjab</div>
    <div class="name" id="name" aria-label="Deepak Kumar"></div>
@@ -140,11 +141,9 @@ body.cur #dot,body.cur #ring{display:block}
    <p>I'm learning to build useful, user-friendly web applications, one project at a time.</p>
    <div class="btns"><a class="btn" href="#projects">View My Projects</a><a class="btn ghost" href="#contact">Contact Me</a></div>
   </div>
-
   <div class="hero-photo">
    <img src="image/deepak.jpeg" alt="Deepak Kumar" width="320" height="320">
   </div>
-
  </div></div>
 
  <section id="about"><div class="wrap rv">
